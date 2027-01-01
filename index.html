@@ -3,52 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parloma: l’inglese che ti serve, 10 minuti al giorno</title>
-<meta name="description" content="Un corso di inglese per chi parla italiano: lezioni brevi, dalle basi al livello B2, e una storia per allenarsi al C1. In arrivo su Android e iPhone.">
+<title>App per imparare l’inglese, per chi parla italiano | Parloma</title>
+<meta name="description" content="L’app per imparare l’inglese dieci minuti al giorno, dall’A1 al C1, spiegata in italiano. Prova un esercizio qui. Gratis per chi si iscrive prima del lancio.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://parloma.it/">
-<meta property="og:title" content="Parloma: l’inglese che ti serve, 10 minuti al giorno">
-<meta property="og:description" content="Un corso di inglese per chi parla italiano: lezioni brevi, dalle basi al livello B2, e una storia per allenarsi al C1. In arrivo su Android e iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parloma">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://parloma.it/">
+<meta property="og:title" content="App per imparare l’inglese, per chi parla italiano | Parloma">
+<meta property="og:description" content="L’app per imparare l’inglese dieci minuti al giorno, dall’A1 al C1, spiegata in italiano. Prova un esercizio qui. Gratis per chi si iscrive prima del lancio.">
 <meta property="og:image" content="https://parloma.it/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2747ff">
-<link rel="icon" href="icona.png">
-<link rel="apple-touch-icon" href="icona.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/icona.png" type="image/png">
+<link rel="apple-touch-icon" href="/icona.png">
+<link rel="preload" href="/font/gabarito-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/jakarta-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stile.css">
+<style>
+.hero{position:sticky;top:var(--su,0px);color:#fff;background:var(--blu);overflow:clip}
+.hero .w{min-height:100svh;padding:100px 0 calc(var(--r) + 40px);display:grid;grid-template:"a" "t" "s"/minmax(0,1fr);gap:34px clamp(32px,6vw,88px);will-change:transform;transform-origin:50% 30%}
+.hero .a{grid-area:a;align-self:end}.hero .s{grid-area:s;align-self:start}.scena{grid-area:t;align-self:center}
+@media(min-width:900px){.hero .w{grid-template:"a t" auto "s t" auto/minmax(0,1.12fr) minmax(0,.88fr);row-gap:28px;align-content:center}}
+.hero h1{font-size:clamp(42px,5.4vw,74px);line-height:.99}
+.hero .lead{font-size:clamp(18px,1.5vw,20px);max-width:32em;margin-top:20px}
+.scelte{display:grid;gap:14px;margin:0 0 30px}
+.scelte>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.scelte b{flex:0 0 100%;font-size:16px;line-height:1.3}
+.c{min-height:46px;padding:0 17px;border:2px solid var(--ink);border-radius:23px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;transition:transform .35s var(--molla),background .2s}
+.c:hover{transform:translateY(-3px)}.c:active{transform:scale(.94)}.c[aria-pressed=true]{background:var(--lime);transform:scale(1.04)}
+.hero small{display:block;font-size:15px;margin-top:18px}
+.scena{position:relative;perspective:1300px;margin-inline:auto}
+.onde{position:absolute;inset:-4% -42%;width:184%;height:108%;z-index:0;pointer-events:none}
+.onde circle{fill:none;stroke:#fff;stroke-width:1.5;opacity:.2;transform-origin:50% 50%}
+.parla .onde circle{animation:onda 1.5s ease-out infinite}.parla .onde circle:nth-child(2){animation-delay:.18s}.parla .onde circle:nth-child(3){animation-delay:.36s}
+@keyframes onda{0%{transform:scale(.86);opacity:.1}35%{opacity:.75}100%{transform:scale(1.12);opacity:0}}
+.piano{position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--y,0)*-5deg)) rotateY(calc(var(--x,0)*7deg));transition:transform .5s var(--via)}
+.tele{position:relative;font-size:clamp(13.5px,min(1.82svh,1.5vw),17px);width:21.6em;height:40.2em;padding:.55em;border-radius:3.1em;background:var(--ink);box-shadow:0 2em 4em -1.2em #07136b;color:var(--ink)}
+.sch{position:relative;height:100%;display:flex;flex-direction:column;border-radius:2.6em;background:var(--cielo);overflow:clip}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:.8em;padding:1.2em 1.3em .7em;font-weight:700}
+.barra b{flex:1;font-size:1em}.barra span{padding:.15em .8em;border-radius:1em;background:var(--ink);color:#fff;font-size:.9em}
+.tacche{display:flex;align-items:center;gap:.35em;padding:0 1.3em .9em;font-weight:700;font-size:.9em}.tacche i{flex:1;height:.55em;border-radius:.3em;background:#fff;transition:background .4s,box-shadow .4s}.tacche i.si{background:var(--lime);box-shadow:0 0 0 1.5px var(--ink)}.tacche span{margin-left:.5em}
+.chiede{margin:0 1.1em;padding:1em 1.2em 1.1em;border-radius:1.6em;background:#fff}.chiede span{font-size:.94em;color:var(--soft)}.chiede p{font:700 1.5em/1.18 Gabarito,sans-serif;margin-top:.25em;min-height:2.36em;display:flex;align-items:center;text-wrap:balance}
+.posto{margin:.9em 1.1em 0;min-height:7em;padding:.7em;border:2px dashed #98a5c4;border-radius:1.5em;background:#eef5ff;display:flex;flex-wrap:wrap;align-content:center;gap:.45em}
+.tess{margin:.9em 1.1em 0;display:flex;flex-wrap:wrap;gap:.45em;align-content:flex-start;flex:1}
+.tele .t{min-height:2.45em;min-width:2.45em;padding:0 .68em;border:2px solid var(--ink);border-radius:.85em;background:#fff;font:700 1.16em/1 Gabarito,sans-serif;touch-action:manipulation;transition:background .25s,opacity .2s}
+.posto .t{background:var(--lime)}.posto .t.no{background:var(--sole)}.tess .via{visibility:hidden}.lunga .t{font-size:1em;min-height:2.5em}.lunga .chiede p{font-size:1.36em}
+.invita .tess .t:not(.via):first-of-type{animation:tocca 1.5s ease-in-out infinite}@keyframes tocca{0%,60%,100%{transform:none}30%{transform:translateY(-.4em)}}
+.giu{position:relative;padding:1.1em 1.1em 1.2em;border-radius:2em 2em 0 0;background:var(--blu);color:#fff}
+.giu p{min-height:3.1em;display:flex;flex-direction:column;justify-content:center;font-weight:700;line-height:1.35}.giu p b{font:700 1.3em/1.2 Gabarito,sans-serif;color:var(--lime)}
+.giu .b{width:100%;min-height:3.1em;margin-top:.7em;border-radius:1.6em;font-size:1.06em;box-shadow:none;padding:0 1em}.giu .b:hover{transform:none;box-shadow:none}.giu .b[disabled]{opacity:1;background:#7f93ff;color:#0b0b14;border-color:transparent}
+.giu img{position:absolute;right:1.6em;top:-2.5em;width:3.4em}.vola .giu img{animation:salta .9s var(--via)}@keyframes salta{0%,100%{transform:none}35%{transform:translateY(-2.6em) rotate(-14deg)}65%{transform:translateY(-1.8em) rotate(8deg)}}
+.fatta .chiede,.fatta .posto,.fatta .tess{display:none}.gran{display:none;flex:1;margin:0 1.1em;align-content:center;gap:.8em}.fatta .gran{display:grid}
+.gran div{padding:1.5em 1.5em 1.7em;border:2px solid var(--ink);border-radius:1.8em;background:var(--lime)}.gran b{display:block;font:700 2em/1.08 Gabarito,sans-serif;text-wrap:balance}.gran p{font-size:1.06em;padding:0 .4em}
+.odi{position:absolute;left:50%;bottom:calc(100% + .8em);z-index:2;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px 0 17px;border:2px solid var(--ink);border-radius:25px;background:#fff;color:var(--ink);font-weight:700;transform:translateX(-50%);animation:entra .4s var(--molla)}.odi:hover{background:var(--lime)}.odi[hidden]{display:none}@keyframes entra{from{scale:.6;opacity:0}}
+.nota{position:relative;margin-top:16px;font-size:14px;line-height:1.45;color:#dfe5ff;max-width:25em}
+@media(max-width:899px){.hero .w{padding-top:96px}.scena{width:min(100%,23em)}.tele{width:100%;height:39.4em;font-size:clamp(14px,4.1vw,16.5px)}.onde{inset:0 -20%;width:140%;height:100%}}
+@media(max-height:760px) and (min-width:900px){.hero h1{font-size:clamp(40px,4.7vw,60px)}.hero .w{padding-top:88px}}
+.strada{background:#fff;height:380vh;padding:0}
+.palco{position:sticky;top:0;height:100svh;display:grid;align-items:center;padding:92px 0 calc(22px + clamp(36px,5vw,64px))}
+.palco .w{height:100%;max-height:800px;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,5vw,72px);align-items:stretch}
+.lato{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,24px)}
+.conta{font:700 clamp(70px,10.5vw,148px)/.86 Gabarito,sans-serif;letter-spacing:-.03em;color:var(--blu);font-variant-numeric:tabular-nums}
+.conta b{display:block}.conta span{display:block;font-size:clamp(20px,2vw,30px);line-height:1.1;letter-spacing:0;color:var(--ink);margin-top:.5em}
+.tappa{display:grid;min-height:128px}.tappa>div{grid-area:1/1;background:var(--cielo);border-radius:26px;padding:17px 22px;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .35s,transform .55s var(--molla)}
+.tappa>div.ok{opacity:1;transform:none}.tappa b{color:var(--blu)}.tappa p{font:700 clamp(20px,1.9vw,25px)/1.2 Gabarito,sans-serif;margin:3px 0}.tappa small{font-size:15px;color:#3c4156}
+.min{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.graf{display:flex;flex-direction:column;gap:8px}
+.campo{position:relative;flex:1;min-height:0}.campo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.campo img{position:absolute;left:0;top:0;width:clamp(50px,6vw,78px);will-change:transform}
+.et{position:absolute;left:0;top:0;white-space:nowrap;font:700 clamp(17px,1.7vw,23px)/1.1 Gabarito,sans-serif;will-change:transform}
+.pin{position:absolute;padding:6px 13px;border-radius:17px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;line-height:22px;white-space:nowrap;opacity:0;scale:.5;transition:opacity .2s,scale .45s var(--molla)}.pin.ok{opacity:1;scale:1}
+.pt{position:absolute;width:24px;height:24px;margin:-12px;border:3px solid var(--ink);border-radius:50%;background:#fff;scale:0;transition:scale .45s var(--molla)}.pt.ok{scale:1;background:var(--lime)}
+.assi{display:flex;justify-content:space-between;font-weight:700;font-size:15px;line-height:20px}
+.graf>p{font-size:13px;line-height:1.45;color:var(--soft)}
+@media(max-width:900px){.palco{padding:84px 0 46px}.palco .w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;max-height:none}.lato{gap:10px}.lato h2{font-size:30px}.conta{display:flex;align-items:baseline;gap:10px;font-size:60px}.conta span{margin:0;font-size:19px}.tappa{min-height:0}.tappa>div{padding:10px 16px;border-radius:20px}.tappa p{font-size:19px;margin:0}.tappa small{font-size:14px;line-height:1.35;display:block}.min{display:none}}
+@media(max-width:900px) and (max-height:700px){.lato h2{font-size:24px}.conta{font-size:44px}.tappa>div{padding:8px 14px}.tappa small{display:none}.tappa b{font-size:14px;line-height:1.3;display:block}.tappa p{font-size:18px}.palco .w{gap:6px}}
+.fermo .strada{height:auto}.fermo .palco{position:static;height:auto;padding:100px 0}.fermo .campo{min-height:340px}
+
+.blocca{background:var(--cielo)}
+.blocca .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px clamp(32px,6vw,88px);align-items:start}
+.dom{display:grid;gap:12px;margin-top:32px}
+.dom button{text-align:left;padding:18px 22px;border:2px solid var(--ink);border-radius:26px;background:#fff;transition:background .25s,transform .4s var(--molla)}
+.dom button:hover{transform:translateX(6px)}.dom button[aria-pressed=true]{background:var(--lime);transform:translateX(12px)}
+.dom b{display:block;font:700 21px/1.25 Gabarito,sans-serif}.dom span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--via)}.dom span>em{overflow:hidden;font-style:normal;line-height:1.5}.dom [aria-pressed=true] span{grid-template-rows:1fr}
+.lez{position:sticky;top:96px;background:#fff;border:2px solid var(--ink);border-radius:36px;padding:26px clamp(18px,2.4vw,30px) 30px;box-shadow:0 14px 0 -2px #b9d3fb,0 16px 0 -2px var(--ink)}
+.lez h3{font-size:26px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}.lez h3 small{font:700 16px Jakarta,sans-serif;color:var(--blu);letter-spacing:0}
+.pezzi{display:grid;gap:9px;list-style:none;margin:0;padding:0;min-height:384px;align-content:start}
+.pezzi li{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;border-radius:18px;background:var(--cielo);font-weight:700;transition:background .3s,opacity .3s}
+.pezzi li.su{background:var(--lime);box-shadow:inset 0 0 0 2px var(--ink)}.pezzi li.dopo{background:none;box-shadow:inset 0 0 0 2px #b9c6dc;color:var(--soft)}.pezzi small{font-size:14px}
+@media(max-width:900px){.lez{position:relative;top:0}.dom button[aria-pressed=true],.dom button:hover{transform:none}}
+
+.numeri{background:var(--ink);color:#fff;overflow:clip}
+.muro{display:grid;gap:10px;margin-bottom:clamp(56px,7vw,96px)}.muro div{white-space:nowrap;font:700 clamp(30px,4.4vw,62px)/1.15 Gabarito,sans-serif;color:#6a75b8;will-change:transform}.muro div:last-child{color:#5b66a8}
+.numeri .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px clamp(32px,6vw,88px);align-items:center}
+.numeri .lead{color:#cfd5ee;font-size:19px;margin:20px 0 40px;max-width:30em}
+.cifre{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;margin:0}.cifre dt{font:700 clamp(52px,6.4vw,92px)/.95 Gabarito,sans-serif;color:var(--lime);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cifre dd{margin:8px 0 0;font-weight:700;line-height:1.35;max-width:13em}
+.tel{position:relative;perspective:1200px;width:min(100%,330px);margin-inline:auto}
+.tel>div{transform-style:preserve-3d;will-change:transform}.tel img{width:100%;border:8px solid #262b47;border-radius:48px;background:#262b47}
+.tel span{position:absolute;padding:12px 18px;border:2px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);font:700 18px/1.2 Gabarito,sans-serif;white-space:nowrap}
+.tel span:nth-of-type(1){left:-17%;top:33%;transform:translateZ(70px)}.tel span:nth-of-type(2){right:-14%;top:62%;background:var(--lime);transform:translateZ(110px)}
+.studio{margin-top:36px;padding-top:24px;border-top:2px solid #3a4170;color:#cfd5ee}.studio a{color:var(--lime);font-weight:700}
+@media(max-width:480px){.tel{width:78%}.tel span{font-size:16px;padding:9px 14px}}
+
+.aula{background:#fff}
+.aula .lead{font-size:19px;margin:18px 0 36px}
+.aula table{width:100%;border-collapse:separate;border-spacing:0 10px;text-align:left;font-size:clamp(14px,1.5vw,19px);line-height:1.35}
+.aula th,.aula td{padding:clamp(13px,1.6vw,20px) clamp(10px,1.8vw,24px);vertical-align:middle}.aula thead th{font:700 clamp(18px,2vw,26px)/1.1 Gabarito,sans-serif;padding-block:4px}
+.aula th:first-child{width:25%;padding-left:0}.aula td:nth-child(2){width:33%;color:var(--soft)}
+.aula td:last-child{position:relative;font-weight:700;isolation:isolate}
+.aula td:last-child::before{content:"";position:absolute;inset:0;z-index:-1;border:2px solid var(--ink);border-radius:22px;background:var(--lime);transform-origin:0 50%;transition:transform .8s var(--via);transition-delay:calc(var(--i)*80ms)}
+.js .aula tr:not(.in) td:last-child::before{transform:scaleX(0)}
+.aula tbody tr:hover td:last-child::before{transform:scale(1.015,1.06);transition-delay:0s;transition-duration:.3s}
+.intanto{background:var(--cielo)}.intanto .lead{font-size:19px;margin:18px 0 32px;max-width:32em}.intanto .tutte{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;color:var(--ink);font-weight:700;font-size:18px;text-underline-offset:5px}
+.numeri .lead a{color:var(--lime);font-weight:700;text-underline-offset:4px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://parloma.it/#parloma","name":"Parloma","url":"https://parloma.it/","logo":{"@type":"ImageObject","url":"https://parloma.it/icona.png"},"email":"assistenza@parloma.it","sameAs":["https://www.instagram.com/parloma.app/"]},{"@type":"WebSite","@id":"https://parloma.it/#sito","url":"https://parloma.it/","name":"Parloma","inLanguage":"it","publisher":{"@id":"https://parloma.it/#parloma"}},{"@type":"MobileApplication","@id":"https://parloma.it/#app","name":"Parloma","url":"https://parloma.it/","description":"L’app per imparare l’inglese dieci minuti al giorno, dall’A1 al C1, spiegata in italiano. Prova un esercizio qui. Gratis per chi si iscrive prima del lancio.","applicationCategory":"EducationalApplication","operatingSystem":"Android","inLanguage":"it","publisher":{"@id":"https://parloma.it/#parloma"},"image":"https://parloma.it/anteprima.png","typicalAgeRange":"14-","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/PreOrder"}}]}</script>
 </head>
 <body>
-<a class="skip" href="#testo">Vai al testo</a>
-<header class="top">
-<div class="wrap">
-<div class="bar"><a class="brand" href="./"><img src="colomba.svg" alt="" width="34" height="33">Parloma</a><nav aria-label="Pagine"><a href="assistenza/">Assistenza</a></nav></div>
-<div class="hero">
-<div class="text">
-<h1>L’inglese che ti serve, 10&nbsp;minuti al&nbsp;giorno.</h1>
-<p class="lead">Un corso per chi parla italiano. Parte da quello che sai già, anche se è zero.</p>
-<p class="soon">In arrivo su Android e iPhone</p>
-<a class="button" href="primi/">Entra prima del lancio</a>
-</div>
-<div class="cut"><img class="shot" src="app-home.webp" width="780" height="1386" alt="La schermata iniziale di Parloma: il traguardo A1, l’obiettivo di oggi raggiunto e la prossima lezione."></div>
-</div>
-</div>
-</header>
-<main id="testo" class="wrap">
-<div class="facts">
-<img class="shot" src="app-parole.webp" width="780" height="1600" loading="lazy" alt="Il vocabolario di Parloma, con le parole più usate e il loro significato in italiano.">
-<dl>
-<div><dt>Prima i verbi, poi le parole, poi la frase</dt><dd>Nelle prime lezioni costruisci le frasi con parole che hai già visto. E ogni lezione ti spiega perché si dice così.</dd></div>
-<div><dt>Non puoi parlare adesso? Salta</dt><dd>Gli esercizi di ascolto e di parlato si possono saltare, per esempio in treno o in ufficio.</dd></div>
-<div><dt>5.000 parole con le flash card</dt><dd>Le più usate in inglese, con i significati diversi spiegati uno per uno. Tornano nei ripassi prima che tu le dimentichi.</dd></div>
-<div><dt>Per ora è tutto gratis</dt><dd>Niente acquisti e niente carta. Ti serve solo un’email.</dd></div>
-</dl>
-</div>
+<a class="salta" href="#testo">Vai al testo</a>
+<header class="cima"><div class="w">
+<a class="logo" href="/"><img src="/img/logo-nero.svg" alt="Parloma, pagina iniziale" width="123" height="30"></a>
+<nav aria-label="Principale"><a href="/corso/">Corso</a><a href="/guide/">Guide</a></nav>
+<div class="pista" aria-hidden="true"><i id="pi"></i><span id="pc"><img src="/img/colomba.svg" alt="" width="32" height="31"></span></div>
+<a class="v" href="/primi/">Entra<span>&nbsp;gratis</span></a>
+</div></header>
+<main id="testo">
+<section class="hero" id="hero"><div class="w" id="heroin">
+  <div class="a">
+    <h1>Impara l’inglese che ti serve. Ti diciamo quando ci arrivi.</h1>
+    <p class="lead">Parloma è l’app per imparare l’inglese fatta per chi parla italiano. Parte da quello che sai già e lavora sul punto in cui ti blocchi.</p>
+  </div>
+  <div class="s">
+    <div class="scelte">
+      <div role="group" aria-label="Mi serve"><b>Mi serve</b><button class="c" data-k="goal" data-v="viaggio">in viaggio</button><button class="c" data-k="goal" data-v="lavoro">al lavoro</button><button class="c" data-k="goal" data-v="colloquio">a un colloquio</button><button class="c" data-k="goal" data-v="persone">con le persone</button></div>
+      <div role="group" aria-label="Oggi"><b>Oggi</b><button class="c" data-k="level" data-v="zero">parto da zero</button><button class="c" data-k="level" data-v="poco">qualcosa so</button><button class="c" data-k="level" data-v="bene">me la cavo</button></div>
+    </div>
+    <a class="b" href="#strada" id="vai">Fammi vedere la strada</a>
+    <small>In arrivo su Android, poi su iPhone. Chi si iscrive adesso lo ha gratis per sempre.</small>
+  </div>
+  <div class="scena" id="scena">
+    <svg class="onde" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="128"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="194"/></svg>
+    <div class="piano"><div class="tele" id="tele" role="group" aria-label="Una prova dell’app: metti le parole in ordine"><div class="sch">
+      <div class="barra"><b id="tema">In viaggio</b><span>prova</span></div>
+      <div class="tacche" id="tacche"><i></i><i></i><span id="passo">1 di 2</span></div>
+      <div class="chiede"><span>Metti le parole in ordine</span><p id="it">«Posso pagare con la carta?»</p></div>
+      <div class="posto" id="posto" lang="en"></div>
+      <div class="tess" id="tess" lang="en"></div>
+      <div class="gran"><div><b>2 frasi inglesi, composte da te</b></div><p>Nell’app le ascolti, le dici ad alta voce e tra qualche giorno ti tornano.</p></div>
+      <div class="giu"><button class="odi" id="odi" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> Ascolta</button><img src="/img/colomba.svg" alt="" width="54" height="52"><p id="dice">Tocca le parole: provaci tu.</p><button class="b" id="avanti" data-radice="/primi/" disabled>Avanti</button></div>
+    </div></div></div>
+    <p class="nota">È un esercizio vero dell’app. Le voci sono create al computer, le stesse del corso.</p>
+  </div>
+</div></section>
+
+<section class="sez strada" id="strada"><div class="palco"><div class="w">
+  <div class="lato">
+    <h2 id="titolo">La tua strada, in viaggio</h2>
+    <div class="conta" aria-hidden="true"><b id="n">0</b><span id="quando">oggi</span></div>
+    <div class="tappa" id="tappa" aria-hidden="true"></div>
+    <div class="min" role="group" aria-label="Quanto tempo hai ogni giorno"><button class="c" data-k="min" data-v="10">10 minuti</button><button class="c" data-k="min" data-v="15">15</button><button class="c" data-k="min" data-v="20">20 al giorno</button></div>
+  </div>
+  <div class="graf">
+    <div class="campo" id="campo" role="img"><svg aria-hidden="true"><path id="area" fill="#d6f84a"/><path id="base" stroke="#0b0b14" stroke-width="2"/><path id="bassa" fill="none" stroke="#6b7183" stroke-width="5" stroke-linecap="round"/><path id="futura" fill="none" stroke="#b9c8ff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><path id="alta" fill="none" stroke="#2747ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="punti" aria-hidden="true"></div>
+      <div class="et" id="e2" style="color:#2c3040" aria-hidden="true">Ogni tanto, da soli</div>
+      <div class="et" id="e1" style="color:#2747ff" aria-hidden="true">Con Parloma</div>
+      <img id="volo" src="/img/colomba.svg" alt="" width="78" height="75">
+    </div>
+    <div class="assi" aria-hidden="true"><span>oggi</span><span id="mid">3 mesi</span><span id="fin">6 mesi</span></div>
+    <p id="stima">Stima sulle frasi diverse del corso: 10 minuti al giorno con i ripassi, contro 10 minuti a settimana.</p>
+  </div>
+</div></div></section>
+
+<section class="sez blocca"><div class="w">
+  <div><h2 data-r>Prima capisce cosa ti blocca. Poi cambia la lezione.</h2>
+    <div class="dom" id="dom" role="group" aria-label="Cosa ti succede">
+      <button data-l="yes" data-r style="--i:1"><b>Dico «yes, yes» senza aver capito</b><span><em>Più ascolto e un dettato, in ogni lezione.</em></span></button>
+      <button data-l="dopo" data-r style="--i:2"><b>La frase giusta mi viene dieci minuti dopo</b><span><em>Dalla seconda lezione cominci parlando, a memoria.</em></span></button>
+      <button data-l="stanco" data-r style="--i:3"><b>La sera apro un corso e lo richiudo</b><span><em>Bastano 5 minuti: domani riprendi da lì.</em></span></button>
+      <button data-l="sai" data-r style="--i:4"><b>Qualcosa lo so già</b><span><em>Un test breve ti fa saltare quello che conosci.</em></span></button>
+    </div></div>
+  <div class="lez" data-r style="--i:2"><h3>La tua lezione <small id="durata"></small></h3><ul class="pezzi" id="pezzi" aria-live="polite"></ul></div>
+</div></section>
+
+<section class="sez numeri" id="numeri">
+  <div class="muro" aria-hidden="true"><div id="m1">I’m fine, thanks. Can you say that again? What’s the soup today? Keep the change. I don’t know him. Can I try this on? When is she back?</div><div id="m2">I waited forty minutes. Can I leave him a note? I’m vegetarian. How long will it take? I’ll send you a message. Are you serious?</div></div>
+  <div class="w">
+    <div><h2 data-r>I progressi li vedi, perché li contiamo</h2>
+      <p class="lead" data-r>Minuti, frasi dette ad alta voce, parole, prove superate: l’app segna solo quello che hai fatto davvero. <a href="/corso/">Guarda il programma, lezione per lezione</a>.</p>
+      <dl class="cifre">
+        <div data-r><dt data-n="142">142</dt><dd>lezioni, dall’A1 al C1</dd></div>
+        <div data-r style="--i:1"><dt data-n="1400">1.400</dt><dd>frasi e più, con il perché si dice così</dd></div>
+        <div data-r style="--i:2"><dt data-n="5000">5.000</dt><dd>parole, le più usate, con i ripassi</dd></div>
+        <div data-r style="--i:3"><dt data-n="4">4</dt><dd>esami nell’app, dall’A1 al B2</dd></div>
+      </dl>
+      <p class="studio" data-r>Le frasi tornano da sole, a distanza di giorni. Che funzioni per imparare una lingua lo dicono <a href="https://doi.org/10.1111/lang.12479">48 esperimenti su 3.411 persone</a>.</p></div>
+    <div class="tel"><div id="tel"><img src="/img/app.webp" loading="lazy" decoding="async" alt="La schermata principale dell’app, con i temi superati e i giorni della settimana" width="780" height="1386"><span>5 giorni di fila</span><span>10 minuti, fatto</span></div></div>
+  </div>
+</section>
+
+<section class="sez aula"><div class="w">
+  <h2 data-r>Un corso in aula o Parloma?</h2><p class="lead" data-r>Dipende da quanto tempo hai. Ecco le differenze, anche quella a nostro sfavore.</p>
+  <table id="tab"><thead><tr><th scope="col"><br></th><th scope="col">In aula, di solito</th><th scope="col">Parloma</th></tr></thead><tbody>
+    <tr><th scope="row">Quando</th><td>All’ora della lezione</td><td>Quando hai 10 minuti</td></tr>
+    <tr><th scope="row">Ritmo</th><td>Quello del gruppo</td><td>Il tuo: salti quello che sai già</td></tr>
+    <tr><th scope="row">Parlare</th><td>Quando tocca a te, davanti agli altri</td><td>In ogni lezione, senza nessuno che ti giudica</td></tr>
+    <tr><th scope="row">Se salti una settimana</th><td>Il gruppo va avanti</td><td>Riprendi da dove eri</td></tr>
+    <tr><th scope="row">Un insegnante dal vivo</th><td>Sì, ed è il suo punto forte</td><td>No, ma ti prepara a parlarci</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="sez intanto"><div class="w">
+  <h2 data-r>Intanto, impara qualcosa adesso</h2><p class="lead" data-r>Guide brevi, con le frasi da ascoltare e un esercizio alla fine. Libere, senza iscriverti.</p>
+  <ul class="righe"><li><a href="/guide/capire-inglese-ma-non-parlarlo/"><span><b>Capisci, ma non parli?</b><span>Perché succede, e dieci minuti al giorno per sbloccarti.</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/guide/non-ho-capito-in-inglese/"><span><b>«Non ho capito» in inglese</b><span>Cosa dire al posto di «yes, yes», di persona e al telefono.</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/guide/inglese-per-viaggiare/"><span><b>Inglese per viaggiare</b><span>Aeroporto, albergo, treni, strada, soldi e imprevisti.</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/guide/colloquio-in-inglese/"><span><b>Colloquio in inglese</b><span>Le domande che fanno, risposte da adattare e l’email dopo.</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/guide/falsi-amici-inglese/"><span><b>Falsi amici in inglese</b><span>Actually, parents, library: sembrano italiane e dicono altro.</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+  <a class="tutte" href="/guide/">Tutte le guide di inglese</a>
+</div></section>
+<section class="sez fine"><div class="w">
+<h2 data-r>Chi entra adesso non paga mai</h2>
+<p class="lead" data-r>Lasci l’email prima del lancio e hai tutto il corso gratis, per sempre. Anche se un giorno diventa a pagamento.</p>
+<div class="qui"><img src="/img/colomba.svg" alt="" width="74" height="71" loading="lazy"><a class="b" href="/primi/?da=sito">Entra prima del lancio</a></div>
+<footer class="piede"><a href="/corso/">Il corso</a><a href="/guide/">Guide di inglese</a><a href="/primi/">Entra prima del lancio</a><a href="/assistenza/">Assistenza</a><a href="https://www.instagram.com/parloma.app/">Instagram</a><a href="/privacy/">Privacy</a><a href="/termini/">Termini d’uso</a><a href="/elimina-account/">Elimina l’account</a><span>Questo sito non usa cookie né statistiche.</span></footer>
+</div></section>
 </main>
-<footer><div class="wrap">
-<ul>
-<li><a href="privacy/">Privacy</a></li>
-<li><a href="termini/">Termini d’uso</a></li>
-<li><a href="elimina-account/">Elimina l’account</a></li>
-<li><a href="assistenza/">Assistenza</a></li>
-</ul>
-<p>Questo sito non usa cookie né statistiche.</p>
-</div></footer>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
+root.classList.add('js');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+// ---- i numeri del corso: giorno (una lezione breve al giorno) -> frasi diverse incontrate
+const P = [[0,0],[8,90],[19,163],[28,209],[37,251],[46,298],[57,362],[66,411],[75,458],[86,520],[98,558],[107,595],[116,633],[127,680],[136,720],[147,764],[156,799],[165,837],[177,877],[186,913],[195,950],[204,984],[213,1020],[222,1058],[231,1097],[240,1134],[250,1172],[257,1213],[264,1251],[271,1290],[278,1330],[285,1369],[292,1407],[299,1443]];
+const T = {
+  ciao: ['Primi incontri', 19, 'Nice to meet you.', 'Piacere di conoscerti.'], bar: ['Al bar', 37, 'Can I have a coffee, please?', 'Posso avere un caffè, per favore?'],
+  fam: ['Famiglia e persone', 57, 'My parents live in Italy.', 'I miei genitori vivono in Italia.'], viaggi: ['Viaggi e vacanze', 98, 'I’d like to book a single room, please.', 'Vorrei prenotare una camera singola, per favore.'],
+  ieri: ['Raccontare il passato', 107, 'I met him at the airport.', 'L’ho conosciuto all’aeroporto.'], lavoro: ['Al lavoro', 116, 'Could you ask him to call me?', 'Potrebbe chiedergli di chiamarmi?'],
+  risto: ['Al ristorante', 136, 'I’d like to book a table for three.', 'Vorrei prenotare un tavolo per tre.'], idee: ['Opinioni e accordi', 186, 'I’m afraid I don’t agree.', 'Mi dispiace, non sono d’accordo.'],
+  coll: ['Lavoro e colloqui', 195, 'Thank you for meeting me.', 'La ringrazio per avermi incontrato.'], solo: ['Viaggiare da soli', 231, 'Could you tell me where the train leaves from?', 'Mi saprebbe dire da dove parte il treno?'] };
+// tappe per obiettivo: chi comincia, e chi se la cava già. L'ultima è il traguardo
+const WAY = { viaggio: [['bar', 'viaggi'], ['risto', 'solo']], lavoro: [['ciao', 'lavoro'], ['lavoro', 'idee']], colloquio: [['ciao', 'lavoro', 'coll'], ['lavoro', 'coll']], persone: [['ciao', 'fam', 'ieri'], ['ieri', 'idee']] };
+const FROM = { zero: 0, poco: 8, bene: 89 }, DOVE = { viaggio: 'in viaggio', lavoro: 'al lavoro', colloquio: 'fino al colloquio', persone: 'con le persone' };
+const phrases = (d) => { if (d >= 299) return 1443; const i = P.findIndex((p) => p[0] > d), a = P[i - 1], b = P[i]; return a[1] + (b[1] - a[1]) * (d - a[0]) / (b[0] - a[0]); };
+const time = (d) => { if (d <= 10) return 'pochi giorni'; if (d < 45) return Math.round(d / 7) + ' settimane'; const m = Math.round(d / 15) / 2; return (m < 2 ? 'un mese' : Math.floor(m) + ' mesi') + (m % 1 ? ' e mezzo' : ''); };
+// quanto è lungo il grafico: si ferma sempre prima della fine del corso, così la linea non si appiattisce mai
+const span = (end, goal) => end < 120 ? 90 : end < 180 ? 120 : goal > 162 && end >= 240 ? 240 : 180;
+const MID = { 90: '6 settimane', 120: '2 mesi', 180: '3 mesi', 240: '4 mesi' };
+
+const s = { goal: 'viaggio', level: 'zero', min: 10 };
+let v; // la strada calcolata sulle scelte
+const plan = () => {
+  const start = FROM[s.level], fast = s.min / 10, keys = WAY[s.goal][s.level === 'bene' ? 1 : 0], far = (k) => (T[k][1] - start) / fast;
+  const H = span((299 - start) / fast, far(keys.at(-1))), raw = (d, p) => phrases(start + d * p) - phrases(start);
+  const soft = (p) => (d) => { const w = Math.min(9, d, H - d); return w < .5 ? raw(d, p) : (raw(d - w, p) + raw(d - w / 2, p) + raw(d, p) + raw(d + w / 2, p) + raw(d + w, p)) / 5; };
+  v = { H, f: soft(fast), g: soft(1 / 7), keys: keys.map((k) => ({ k, d: far(k), t: T[k] })) };
+};
+
+// ---- la prova dentro il telefono: lo stesso esercizio dell'app, con due frasi scelte sull'obiettivo e sul livello
+const PROVA = {"viaggio": {"a": [{"en": "Can I pay by card?", "it": "Posso pagare con la carta?", "p": "In contanti si dice «in cash».", "v": "/voci/1yswyeglaieh.mp3"}, {"en": "My flight is delayed.", "it": "Il mio volo è in ritardo.", "p": "«Flight» è il volo, «delayed» è in ritardo.", "v": "/voci/1zxv2rizg1bh.mp3"}], "b": [{"en": "I’d left my passport in the taxi.", "it": "Avevo lasciato il passaporto nel taxi.", "p": "«I’d left»: era successo prima.", "v": "/voci/1qojlrjsi83d.mp3"}, {"en": "Could you tell me where the station is?", "it": "Mi sa dire dov’è la stazione?", "p": "Nella domanda gentile «is» va in fondo.", "v": "/voci/2aq2n0209u7f.mp3"}]}, "lavoro": {"a": [{"en": "I agree with you.", "it": "Sono d’accordo con te.", "p": "«Agree» è già un verbo: mai «I am agree».", "v": "/voci/1ch4w104hqch.mp3"}, {"en": "I’ll check and let you know.", "it": "Controllo e ti faccio sapere.", "p": "«Let you know» è «farti sapere».", "v": "/voci/17v4u0l1wzeh.mp3"}], "b": [{"en": "I’m afraid I don’t agree.", "it": "Mi dispiace, non sono d’accordo.", "p": "«I’m afraid» rende il no più gentile.", "v": "/voci/17lfm2vwazgh.mp3"}, {"en": "Could you send me the details by email?", "it": "Mi mandi i dettagli per email?", "p": "«By email», senza «the».", "v": "/voci/1bnc241z081h.mp3"}]}, "colloquio": {"a": [{"en": "Thank you for meeting me.", "it": "La ringrazio per avermi incontrato.", "p": "Dopo «for» il verbo prende -ing.", "v": "/voci/29fmw76jvqeh.mp3"}, {"en": "I’m good at solving problems.", "it": "Me la cavo bene a risolvere i problemi.", "p": "«Good at», e il verbo in -ing.", "v": "/voci/23lwh4gjrkzh.mp3"}], "b": [{"en": "I’ve worked in this field for ten years.", "it": "Lavoro in questo settore da dieci anni.", "p": "Dura ancora: «I’ve worked», non «I work».", "v": "/voci/2di2eedzz8eh.mp3"}, {"en": "When can I expect to hear from you?", "it": "Quando posso aspettarmi una risposta?", "p": "«Hear from you»: avere tue notizie.", "v": "/voci/1m8ixom0h9fh.mp3"}]}, "persone": {"a": [{"en": "Nice to meet you.", "it": "Piacere di conoscerti.", "p": "Per rispondere aggiungi «too».", "v": "/voci/1kteqh1fi6bh.mp3"}, {"en": "What do you do?", "it": "Che lavoro fai?", "p": "Il secondo «do» è «fare».", "v": "/voci/0kom50r2fh9h.mp3"}], "b": [{"en": "I’ve lived here for six years.", "it": "Vivo qui da sei anni.", "p": "In italiano è un presente, in inglese no.", "v": "/voci/2ae9e29aou5g.mp3"}, {"en": "I see what you mean.", "it": "Capisco cosa intendi.", "p": "«Mean» è intendere, voler dire.", "v": "/voci/27uyfjxnlh2a.mp3"}]}};
+const TEMA = { viaggio: 'In viaggio', lavoro: 'Al lavoro', colloquio: 'Al colloquio', persone: 'Con le persone' };
+const tele = $('#tele'), scena = $('#scena'), posto = $('#posto'), tess = $('#tess'), dice = $('#dice'), avanti = $('#avanti'), odi = $('#odi');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let giro = 0, passo = 0, tua = false, chiusa = false, audio = null;
+const coppia = () => PROVA[s.goal][s.level === 'bene' ? 'b' : 'a'];
+const parla = () => { audio?.pause(); const a = audio = new Audio(coppia()[Math.min(passo, 1)].v); const giu = () => scena.classList.remove('parla'); a.addEventListener('playing', () => scena.classList.add('parla')); a.addEventListener('ended', giu); a.addEventListener('pause', giu); a.play().catch(giu); };
+const di = (a, b) => { dice.textContent = ''; if (a) { const x = document.createElement('b'); x.textContent = a; dice.append(x); } if (b) { const y = document.createElement('span'); y.textContent = b; dice.append(y); } };
+const sposta = (t, dove) => { // la parola vola da un riquadro all'altro; il suo posto resta vuoto
+  const r = t.getBoundingClientRect(), n = t.gemella; if (dove) { n.hidden = false; posto.append(n); t.classList.add('via'); } else { t.remove(); n.classList.remove('via'); }
+  const fine = dove ? n : n; if (calm.matches) return; const q = fine.getBoundingClientRect();
+  fine.animate([{ transform: `translate(${r.left - q.left}px,${r.top - q.top}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,1.2,.4,1)' });
+};
+const monta = () => {
+  const f = coppia()[passo], w = f.en.split(' '), ord = w.map((_, i) => i).sort((a, b) => ((a * 7 + 3) % w.length) - ((b * 7 + 3) % w.length) || b - a); if (ord.every((x, i) => x === i)) ord.reverse();
+  tele.classList.toggle('lunga', w.length > 6); chiusa = false; posto.textContent = tess.textContent = ''; tele.classList.remove('fatta', 'vola'); odi.hidden = true; $('#it').textContent = '«' + f.it + '»'; $('#tema').textContent = TEMA[s.goal]; $('#passo').textContent = passo + 1 + ' di 2';
+  $$('i', $('#tacche')).forEach((e, i) => e.classList.toggle('si', i < passo)); avanti.disabled = true; avanti.textContent = 'Avanti'; di('', 'Tocca le parole: provaci tu.'); tele.classList.toggle('invita', tua);
+  for (const i of ord) { const a = document.createElement('button'), b = document.createElement('button'); for (const x of [a, b]) { x.type = 'button'; x.className = 't'; x.textContent = w[i]; } a.gemella = b; b.gemella = a; tess.append(a); a.addEventListener('click', () => metti(a)); b.addEventListener('click', () => { if (!chiusa && tua) { $$('.no', posto).forEach((e) => e.classList.remove('no')); sposta(b, false); di('', 'Rimettila dove va.'); } }); }
+};
+const metti = (a) => {
+  if (chiusa || a.classList.contains('via')) return; tele.classList.remove('invita'); sposta(a, true); const f = coppia()[passo], w = f.en.split(' '), ora = [...posto.children].map((e) => e.textContent); if (ora.length < w.length) return;
+  if (ora.every((x, i) => x === w[i])) { chiusa = true; tele.classList.remove('vola'); void tele.offsetWidth; tele.classList.add('vola'); $$('i', $('#tacche'))[passo].classList.add('si'); di('Esatto!', f.p); avanti.disabled = false; odi.hidden = false; if (tua) parla(); }
+  else { [...posto.children].forEach((e, i) => e.classList.toggle('no', ora[i] !== w[i])); di('Quasi.', 'Tocca le parole gialle e rimettile in ordine.'); }
+};
+// da sola si compone una volta, piano; appena qualcuno la tocca, ricomincia ed è sua
+const mostra = async () => {
+  const mine = ++giro; if (calm.matches) { tua = true; passo = 0; return monta(); }
+  tua = false;
+  for (passo = 0; passo < 2; passo += 1) { monta(); await wait(1100); for (const x of coppia()[passo].en.split(' ')) { if (mine !== giro) return; metti($$('.t:not(.via)', tess).find((e) => e.textContent === x)); await wait(520); } await wait(2600); if (mine !== giro) return; }
+  tua = true; passo = 0; monta();
+};
+const mia = () => { if (tua) return; giro += 1; tua = true; dice.setAttribute('aria-live', 'polite'); monta(); };
+tele.addEventListener('pointerdown', (e) => { if (!tua) { e.preventDefault(); const t = e.target.closest('.tess .t')?.textContent; mia(); const b = t && $$('.t', tess).find((x) => x.textContent === t); if (b) metti(b); } });
+tele.addEventListener('focusin', mia);
+odi.addEventListener('click', parla);
+avanti.addEventListener('click', () => { if (tele.classList.contains('fatta')) { location.href = avanti.dataset.radice; return; } audio?.pause(); if (passo === 0) { passo = 1; monta(); return; } tele.classList.add('fatta'); odi.hidden = true; $('#passo').textContent = 'Finito'; di('Ben fatto!', 'Il resto del corso ti aspetta nell’app.'); avanti.textContent = 'Entra gratis'; });
+
+// ---- il grafico che si disegna scorrendo
+const campo = $('#campo'), strada = $('#strada'), box = $('#punti'), volo = $('#volo'), e1 = $('#e1'), e2 = $('#e2');
+let W = 0, Hh = 0, day = 0, want = 0;
+const geo = () => { const R = volo.offsetWidth * .8, top = volo.offsetWidth * .9 + 26, max = v.f(v.H); return { X: (d) => d / v.H * (W - R), Y: (n) => Hh - 4 - n / max * (Hh - top) }; };
+const line = (fn, a, b, g) => { const n = Math.max(2, Math.ceil((b - a) / v.H * 90)); return Array.from({ length: n + 1 }, (_, i) => { const d = a + (b - a) * i / n; return g.X(d).toFixed(1) + ' ' + g.Y(fn(d)).toFixed(1); }); };
+const draw = () => {
+  if (!W) return; const d = Math.max(.01, day), g = geo(), a = line(v.f, 0, d, g), b = line(v.g, 0, d, g), x = g.X(d), y = g.Y(v.f(d)), yb = g.Y(v.g(d)), t = x / W;
+  $('#alta').setAttribute('d', 'M' + a.join('L')); $('#bassa').setAttribute('d', 'M' + b.join('L')); $('#area').setAttribute('d', 'M' + a.join('L') + 'L' + b.reverse().join('L') + 'Z');
+  $('#futura').setAttribute('d', d < v.H - 1 ? 'M' + line(v.f, d, v.H, g).join('L') : 'M0 0'); $('#base').setAttribute('d', `M0 ${Hh - 1}H${W}`);
+  const s2 = Math.atan2(y - g.Y(v.f(Math.max(0, d - 4))), x - g.X(Math.max(0, d - 4))) * 57.3, c = volo.offsetWidth;
+  volo.style.transform = `translate(${x - c * .3}px,${y - c * .86}px) rotate(${clamp(s2 * .28, -18, 6)}deg)`;
+  e1.style.transform = `translate(${x - c * .42}px,${y - 30}px) translate(-100%,-50%)`; e1.style.opacity = clamp((x - e1.offsetWidth - c * .5) / 20);
+  const low = Hh - yb < 24; e2.style.transform = `translate(${x}px,${yb - 12}px) translate(${-100 * clamp(t * 1.6)}%,-100%)`; e2.style.opacity = low ? 0 : clamp((d / v.H - .42) * 8);
+  $('#n').textContent = Math.round(v.f(d)).toLocaleString('it-IT', { useGrouping: 'always' }); $('#quando').textContent = 'frasi, ' + (d < 4 ? 'oggi' : 'tra ' + (d < 11 ? 'pochi giorni' : time(d)));
+  const at = v.keys.filter((k) => k.d <= d + .5).length; $$('.pt', box).forEach((e, i) => e.classList.toggle('ok', i < at)); $$('.pin', box).forEach((e, i) => e.classList.toggle('ok', i === at - 1));
+  $$('#tappa>div').forEach((e, i) => e.classList.toggle('ok', i === at));
+};
+const place = () => { // tappe e cartellini
+  const g = geo(); box.textContent = ''; const tp = $('#tappa'); tp.textContent = '';
+  const card = (a, b, c) => { const e = document.createElement('div'); for (const [n, t] of [['b', a], ['p', b], ['small', c]]) { const x = document.createElement(n); x.textContent = t; if (n === 'p') x.lang = 'en'; e.append(x); } tp.append(e); };
+  card('Oggi', 'I am at home.', 'La prima frase della prima lezione: sono a casa.');
+  if (s.level !== 'zero') { const p = tp.lastChild.children; p[0].textContent = 'Oggi'; p[1].textContent = 'Let’s go!'; p[2].textContent = 'Il test ti mette al punto giusto, e si parte.'; }
+  for (const k of v.keys) {
+    const x = g.X(k.d), y = g.Y(v.f(k.d)), dot = document.createElement('i'), pin = document.createElement('div'); dot.className = 'pt'; pin.className = 'pin'; pin.textContent = k.t[0];
+    dot.style.cssText = `left:${x}px;top:${y}px`; box.append(dot, pin); const w = pin.offsetWidth; pin.style.cssText = `left:${clamp(x + 20, 0, W - w)}px;top:${Math.min(y + 14, Hh - 42)}px`;
+    card(k.t[0] + ', tra ' + time(k.d), k.t[2], k.t[3]);
+  }
+};
+const ro = new ResizeObserver(() => { W = campo.clientWidth; Hh = campo.clientHeight; if (v && W) { place(); draw(); } }); ro.observe(campo);
+
+// ---- scelte
+const apply = () => {
+  plan(); $$('.c').forEach((b) => b.setAttribute('aria-pressed', String(s[b.dataset.k]) === b.dataset.v));
+  $('#titolo').textContent = 'La tua strada, ' + DOVE[s.goal]; $('#mid').textContent = MID[v.H]; $('#fin').textContent = v.H / 30 + ' mesi';
+  $('#stima').textContent = `Stima sulle frasi diverse del corso: ${s.min} minuti al giorno con i ripassi, contro 10 minuti a settimana.`;
+  campo.setAttribute('aria-label', `In ${v.H / 30} mesi: con Parloma circa ${Math.round(v.f(v.H) / 10) * 10} frasi, studiando ogni tanto circa ${Math.round(v.g(v.H) / 10) * 10}. ` + v.keys.map((k) => k.t[0] + ' tra ' + time(k.d)).join(', ') + '.');
+  if (W) { place(); } frame.last = null; kick();
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('.c'); if (!b) return; const k = b.dataset.k; s[k] = k === 'min' ? +b.dataset.v : b.dataset.v; apply(); if (k !== 'min') { audio?.pause(); if (tua) { passo = 0; monta(); } else mostra(); } });
+$('#vai').addEventListener('click', (e) => { e.preventDefault(); const y = strada.getBoundingClientRect().top + scrollY; scrollTo({ top: y + (fermo ? 0 : innerHeight * .15), behavior: calm.matches ? 'auto' : 'smooth' }); });
+
+// ---- la lezione che cambia forma
+const LEZ = {
+  base: [6, [['Parole'], ['Regola'], ['Frasi da comporre'], ['Ascolto'], ['Dialogo']]],
+  yes: ['più ascolto', [['Parole'], ['Parole da riconoscere a orecchio', 'su'], ['Regola'], ['Frasi da comporre'], ['Dettato', 'su'], ['Dialogo']]],
+  dopo: ['più voce', [['Due frasi a memoria', 'su'], ['Parole'], ['Regola'], ['Frasi da comporre'], ['Ascolto'], ['Dialogo a voce', 'su']]],
+  stanco: ['5 minuti', [['Parole', 'su'], ['Regola', 'su'], ['Frasi da comporre', 'su'], ['Ascolto', 'dopo', 'domani'], ['Dialogo', 'dopo', 'domani']]],
+  sai: ['dal tuo punto', [['Test breve', 'su'], ['Alfabeto', 'dopo', 'saltato'], ['Primi verbi', 'dopo', 'saltato'], ['Si parte da qui', 'su']]] };
+const ul = $('#pezzi');
+const lesson = (id) => {
+  const old = new Map($$('li', ul).map((e) => [e.dataset.id, e.getBoundingClientRect().top]));
+  ul.textContent = ''; $('#durata').textContent = id === 'base' ? '' : LEZ[id][0];
+  for (const [t, c, n] of LEZ[id][1]) { const li = document.createElement('li'), key = t.split(' ')[0] + (t.includes('orecchio') ? '2' : ''); li.dataset.id = key; if (c) li.className = c; li.append(t); if (n) { const m = document.createElement('small'); m.textContent = n; li.append(m); } ul.append(li); }
+  if (calm.matches) return;
+  $$('li', ul).forEach((e, i) => { const was = old.get(e.dataset.id), now = e.getBoundingClientRect().top;
+    e.animate(was === undefined ? [{ transform: 'translateX(60px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }] : [{ transform: `translateY(${was - now}px)` }, { transform: 'none' }], { duration: 620, delay: was === undefined ? 120 + i * 40 : 0, easing: 'cubic-bezier(.2,1.1,.3,1)', fill: 'backwards' }); });
+};
+lesson('base');
+const pick = (id) => { $$('#dom button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === id)); lesson(id); };
+$$('#dom button').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => pick(b.dataset.l)); });
+
+// ---- quello che entra in scena
+const count = (e) => { const to = +e.dataset.n; if (calm.matches) return; const t0 = performance.now(), run = (t) => { const p = clamp((t - t0) / 1300); e.textContent = Math.round(to * (1 - (1 - p) ** 4)).toLocaleString('it-IT', { useGrouping: 'always' }); if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); };
+$$('#tab tbody tr').forEach((r, i) => r.style.setProperty('--i', i));
+const io = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { const t = e.target; io.unobserve(t); t.classList.add('in'); const n = t.querySelector?.('[data-n]'); if (n) count(n); if (t === ul.parentNode && !$('#dom [aria-pressed=true]')) setTimeout(() => pick('yes'), 700); } }, { threshold: .25, rootMargin: '0px 0px -6% 0px' });
+$$('[data-r],#tab tr,.qui').forEach((e) => io.observe(e));
+
+// ---- un solo ciclo, che gira soltanto quando qualcosa si muove
+const hero = $('#hero'), heroin = $('#heroin'), tel = $('#tel'), m1 = $('#m1'), m2 = $('#m2'), num = $('#numeri');
+let fermo = false, busy = false, sy = scrollY;
+const size = () => { fermo = calm.matches || innerHeight < 520; root.classList.toggle('fermo', fermo); hero.style.setProperty('--su', Math.min(0, innerHeight - hero.offsetHeight) + 'px'); kick(); };
+function frame() {
+  const vh = innerHeight; sy += (scrollY - sy) * (calm.matches ? 1 : .22); if (Math.abs(scrollY - sy) < .4) sy = scrollY;
+  const off = sy - scrollY, r = strada.getBoundingClientRect(), p = clamp((-(r.top - off) + vh * .12) / (r.height - vh * 1.06));
+  want = fermo ? v.H : p * v.H; if (day !== want || frame.last !== v) { day = want; frame.last = v; draw(); }
+  const all = clamp(sy / (root.scrollHeight - vh)); $('#pi').style.transform = `scaleX(${all})`; $('#pc').style.transform = `translateX(${all * 100}%)`;
+  if (!calm.matches) {
+    const q = clamp(1 - r.top / vh); heroin.style.transform = q ? `scale(${1 - q * .09}) translateY(${q * -34}px)` : ''; hero.style.visibility = r.top < -40 ? 'hidden' : '';
+    const n = num.getBoundingClientRect(); if (n.top < vh && n.bottom > 0) { const k = (vh - n.top + off) / (vh + n.height); m1.style.transform = `translateX(${-k * 46}%)`; m2.style.transform = `translateX(${-46 + k * 46}%)`; const z = tel.getBoundingClientRect(), h = clamp((z.top + z.height / 2 - vh / 2) / vh, -1, 1); tel.style.transform = `rotateY(${h * -24}deg) rotateX(${h * 9}deg) translateY(${h * 40}px)`; }
+  }
+  if (sy !== scrollY) requestAnimationFrame(frame); else busy = false;
+}
+function kick() { if (!busy) { busy = true; requestAnimationFrame(frame); } }
+addEventListener('scroll', kick, { passive: true }); addEventListener('resize', size); calm.addEventListener('change', size);
+if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', (e) => { if (calm.matches) return; scena.style.setProperty('--x', (e.clientX / innerWidth - .5) * 2); scena.style.setProperty('--y', (e.clientY / innerHeight - .5) * 2); });
+apply(); size(); monta();
+const vede = new IntersectionObserver((l) => { if (l[0].isIntersecting) { vede.disconnect(); setTimeout(() => { if (!tua) mostra(); }, 700); } }, { threshold: .4 }); vede.observe(tele);
+document.fonts?.ready.then(size);
+}
+</script>
+
 </body>
 </html>
